@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Сюрье-Лесной — интерактивный генплан дач в Сюрье. Выберите участок, узнайте его площадь и расчётную стоимость.">
+  <title>Генплан · Сюрье-Лесной</title>
+  <meta property="og:site_name" content="Сюрье-Лесной">
+  <meta property="og:title" content="Генплан · Сюрье-Лесной">
+  <meta property="og:description" content="Выберите участок в посёлке и посмотрите его площадь и стоимость.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://surye.ru/images/selected-views/quarter-street-bend.webp">
+  <meta property="og:image:alt" content="Лесная улица в Сюрье-Лесном">
+  <script>if (new URLSearchParams(window.location.search).get('embed') === '1') document.documentElement.classList.add('embed-mode');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/genplan/style.css">
+  <script src="/genplan/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#genplan" aria-label="Сюрье-Лесной — генплан">
+      <svg class="brand-mark" viewBox="0 0 44 48" fill="none" aria-hidden="true">
+        <path d="M7 7L20 16L36 6L34 29L24 41L13 34L7 7Z" fill="currentColor"/>
+        <path d="M11 15L20 22L30 15L28 30L23 36L17 31L11 15Z" fill="#F7F5ED"/>
+        <path d="M17 25L21 27M26 25L23 28" stroke="#193D30" stroke-width="2"/>
+      </svg>
+      <span><strong>Сюрье-Лесной</strong><small>дачи в Сюрье</small></span>
+    </a>
+    <span class="header-caption">Генеральный план</span>
+    <span class="header-location"><span class="location-dot"></span>Ленинградская область</span>
+  </header>
+
+  <main id="genplan" class="explorer">
+    <aside class="intro-panel">
+      <div class="intro-top">
+        <p class="eyebrow">Место для твоей дачи</p>
+        <h1>Найди своё<br>место в лесу</h1>
+        <p class="intro-copy">Лес вокруг. Своя терраса.<br>И целый день впереди.</p>
+        <div class="plan-stats">
+          <div><strong id="plotCount">60</strong><span>участков для домов</span></div>
+          <div><strong id="areaRange">9–11</strong><span>соток</span></div>
+        </div>
+        <p class="interaction-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3L18 13L12 14L9 20L5 3Z"/><path d="M15 5L18 2M19 9L23 8"/></svg><span class="desktop-hint">Наведи на участок,<br>чтобы увидеть площадь и цену</span><span class="mobile-hint">Нажми на участок,<br>чтобы увидеть площадь и цену</span></p>
+      </div>
+
+      <section class="selected-card" id="selectedCard" aria-label="Выбранный участок" aria-live="polite">
+        <button class="selection-close" id="clearSelection" type="button" aria-label="Закрыть карточку участка">×</button>
+        <p class="eyebrow">Выбранный участок</p>
+        <div class="selection-title"><h2 id="selectedNumber">—</h2><span class="selected-indicator">На плане</span></div>
+        <div class="selected-area"><strong id="selectedArea">—</strong><span>сот.</span><small id="selectedSquare"></small></div>
+        <div class="selected-price" id="selectedPrice">—</div>
+        <p id="selectedStatus" class="plot-status" hidden></p>
+        <p class="price-caption">Участок с общей инфраструктурой</p>
+        <div class="price-rule" id="selectedRate"></div>
+        <a id="buyPlot" class="plot-purchase-link" href="/#masterplan" hidden>Подать заявку на покупку участка</a>
+      </section>
+      <p class="intro-footnote">Вода и электричество, закрытая территория и отсыпные проезды предусмотрены проектом.</p>
+    </aside>
+
+    <section class="map-panel" id="mapPanel" aria-label="Интерактивный генплан поселка">
+      <div class="map-tint"></div>
+      <div class="map-topline"><span class="map-status"><span></span>60 участков для домов</span><button class="overview-button" id="overview" type="button">Весь генплан <span aria-hidden="true">↗</span></button></div>
+      <svg id="masterplan" class="masterplan" role="group" aria-label="Генплан. Переходите по участкам клавишей Tab, нажмите Enter для выбора." xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="map-loading" id="mapLoading">Открываем генплан…</div>
+      <div class="map-tooltip" id="mapTooltip" role="status" hidden>
+        <div class="tooltip-header"><span>Участок <strong id="tooltipNumber"></strong></span><span class="tooltip-dot"></span></div>
+        <div class="tooltip-area"><strong id="tooltipArea"></strong><span> сот.</span></div>
+        <p id="tooltipSquare"></p>
+        <div class="tooltip-price" id="tooltipPrice"></div>
+        <p id="tooltipStatus" class="plot-status" hidden></p>
+        <div class="tooltip-caption">Участок с общей инфраструктурой</div>
+        <small>Расчётная цена</small>
+      </div>
+      <div class="map-legend"><span><i class="legend-lot"></i>Участки</span><span><i class="legend-selected"></i>Выбранный</span><span><i class="legend-promo"></i>Акция</span><span><i class="legend-reserved"></i>Резерв</span></div>
+      <p class="embed-price-note">Ставка земли указана в карточке участка</p>
+      <div class="map-controls" aria-label="Масштаб генплана"><button id="zoomIn" type="button" aria-label="Приблизить">+</button><span></span><button id="zoomOut" type="button" aria-label="Отдалить">−</button></div>
+      <button id="touchPan" class="map-pan-mode" type="button" aria-pressed="false">Перемещать карту</button>
+      <div class="map-compass" aria-label="Направление севера"><svg viewBox="0 0 48 48" aria-hidden="true"><g id="compassRose"><text x="24" y="8" text-anchor="middle">С</text><path d="M24 13L29 34L24 30L19 34L24 13Z"/><path d="M24 13V30"/></g></svg></div>
+      <div class="map-signature">Сюрье-Лесной<span>Сюрье</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Площади по утверждённому генплану ГП-05</span><span>При покупке участка отдельно действует полная цена земли. Скидка 10% на дом с участком действует для свободных участков с отметкой «Акция».</span></footer>
+</body>
+</html>
